@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <style>
+    p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="text-end">
+      <p class="fst-italic">Время: 19:37</p>
+    </div>
+    <table class="mt-3 table table-bordered table-striped!">
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">Значение</th>
+          <th scope="col">Управление</th>
+          <th scope="col">Сигнализация</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- T1 -->
+        <tr>
+          <td class="align-middle text-center fs-2 fw-bold">T1</td>
+          <td class="align-middle text-center fs-2 fw-bold bg-success-subtle!">
+            <p class="text-success">74,0°С</p>
+          </td>
+          <td id="control-t1">
+            <p class="fst-italic fw-bold">Канал 1 (нагрев)</p>
+            <p class="">Мин. 15°С</p>
+            <p class="">Макс. 98°С</p>
+            <br>
+            <p class="fst-italic fw-bold">Канал 2 (откл)</p>
+          </td>
+          <td>
+            <p class="">Мин. Выкл.</p>
+            <br>
+            <p class="text-success">Макс. 98°С</p>
+            <p class="text-success">Звук вкл.</p>
+          </td>
+        </tr>
+        <!-- T2 -->
+        <tr>
+          <td class="align-middle text-center fs-2 fw-bold">T2</td>
+          <td class="align-middle text-center fs-2 fw-bold fs-2 bg-danger-subtle!">
+            <p class="text-danger ">73,0°С</p>
+          </td>
+          <td>
+            <p class="fst-italic fw-bold">Канал 1 (нагрев)</p>
+            <p class="">Мин. 15°С</p>
+            <p class="">Макс. 80°С</p>
+            <br>
+            <p class="fst-italic fw-bold">Канал 2 (охлаждение)</p>
+            <p class="">Мин. 59°С</p>
+            <p class="text-danger">Макс. 60°С</p>
+          </td>
+          <td>
+            <p class="">Мин. Выкл.</p>
+            <br>
+            <p class="text-danger">Макс. 60°С</p>
+            <p class="text-danger">Звук вкл. квит.</p>
+          </td>
+        </tr>
+        <!-- T3 -->
+        <tr>
+          <td class="align-middle  ">
+            <div class="fs-2 fw-bold text-center text-danger">T3</div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item text-danger fst-italic small">Сбой 12:57:36</li>
+              <li class="list-group-item text-danger fst-italic small">Сбой 14:30:12</li>
+            </ul>
+          </td>
+          <td class="align-middle text-center fs-2 fw-bold fs-2">
+            <p class="text-secondary">Выкл</p>
+          </td>
+          <td>
+            <p class=""></p>
+          </td>
+          <td>
+            <p class=""></p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="controlModal" tabindex="-1" aria-labelledby="controlModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="controlModalLabel">Настройки T1</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <!-- Channel 1 -->
+            <div class="row m-2">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="id-ch1-switch" checked>
+                <label class="form-check-label" for="id-ch1-switch">Канал 1</label>
+              </div>
+              <div class="" id="id-ch1-ranges">
+                <label for="id-ch1-min-range" class="form-label">Минимальная температура:</label>
+                <span class="" id="id-ch1-min-range-setup">15</span><span>°С</span>
+                <input type="range" class="form-range" min="0" max="100" step="1" value="15" id="id-ch1-min-range">
+                <label for="id-ch1-max-range" class="form-label">Максимальная температура:</label>
+                <span class="" id="id-ch1-max-range-setup">98</span><span>°С</span>
+                <input type="range" class="form-range" min="0" max="100" step="1" value="98" id="id-ch1-max-range">
+              </div>
+            </div>
+            <!-- Channel 2 -->
+            <div class="row m-2">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="id-ch2-switch" checked>
+                <label class="form-check-label" for="id-ch2-switch">Канал 2</label>
+              </div>
+              <div class="" id="id-ch2-ranges">
+                <label for="id-ch2-min-range" class="form-label">Минимальная температура: </label>
+                <span class="" id="id-ch2-min-range-setup">33</span><span>°С</span>
+                <input type="range" class="form-range" min="0" max="100" step="1" value="33" id="id-ch2-min-range">
+                <label for="id-ch2-max-range" class="form-label">Максимальная температура</label>
+                <span class="" id="id-ch2-max-range-setup">77</span><span>°С</span>
+                <input type="range" class="form-range" min="0" max="100" step="1" value="77" id="id-ch2-max-range">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="id-modal-save-t1">Сохранить
+            изменения</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const controlT1 = document.getElementById('control-t1');
+      const controlModal = new bootstrap.Modal(document.getElementById('controlModal'));
+
+      controlT1.style.cursor = 'pointer';
+      controlT1.addEventListener('click', function () {
+        controlModal.show();
+      });
+    });
+
+    const ranges = [
+      {
+        input: document.getElementById('id-ch1-min-range'),
+        output: document.getElementById('id-ch1-min-range-setup'),
+        default_value: 15,
+      },
+      {
+        input: document.getElementById('id-ch1-max-range'),
+        output: document.getElementById('id-ch1-max-range-setup'),
+        default_value: 98,
+      },
+      {
+        input: document.getElementById('id-ch2-min-range'),
+        output: document.getElementById('id-ch2-min-range-setup'),
+        default_value: 33,
+      },
+      {
+        input: document.getElementById('id-ch2-max-range'),
+        output: document.getElementById('id-ch2-max-range-setup'),
+        default_value: 77,
+      },
+    ]
+
+    function handleRangeChange(rangeInput, rangeOutput) {
+      rangeOutput.textContent = rangeInput.value;
+    };
+
+    ranges.forEach(range => {
+      range.input.addEventListener('input', function () {
+        handleRangeChange(range.input, range.output);
+      });
+      range.input.value = range.default_value;
+      range.output.textContent = range.default_value;
+    });
+
+    const switches = [
+      {
+        switchElement: document.getElementById('id-ch1-switch'),
+        controlledElement: document.getElementById('id-ch1-ranges'),
+        enabled: true,
+      },
+      {
+        switchElement: document.getElementById('id-ch2-switch'),
+        controlledElement: document.getElementById('id-ch2-ranges'),
+        enabled: false,
+      },
+    ];
+
+    function handleSwitch(switchElement, controlledElement) {
+      controlledElement.style.display = switchElement.checked ? 'block' : 'none';
+    };
+
+    switches.forEach(sw => {
+      sw.switchElement.addEventListener('change', function () {
+        handleSwitch(sw.switchElement, sw.controlledElement);
+      });
+      sw.switchElement.checked = sw.enabled;
+      sw.controlledElement.style.display = sw.enabled ? 'block' : 'none';
+    });
+
+
+    const modal_save_btns = [
+      { btn: document.getElementById('id-modal-save-t1') }
+    ];
+
+    function handleModalSave(btn) {
+      console.log('Сохранено');
+    }
+
+    modal_save_btns.forEach(btn => {
+      btn.btn.addEventListener('click', function () {
+        handleModalSave(btn.btn);
+      });
+    });
+
+  </script>
+</body>
+
+</html>
